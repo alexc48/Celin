@@ -1,129 +1,55 @@
-#include <iostream>
+#include "chess/movegen.hpp"
 
-#include "chess/types.hpp"
 #include "chess/bitboard.hpp"
 #include "chess/board.hpp"
-#include "chess/input.hpp"
+#include "chess/move.hpp"
+#include "chess/types.hpp"
 
-bool validMove(const BoardState& board, const std::string& curr, const std::string& targ, Bitboard& curr_square, Bitboard& targ_square, std::string& error) {
+// Each generator handles one piece type for either color.
+// ---- Pawns ----
 
-  if (curr == targ) {
-    error = "invalid move: cant move nowhere!";
-    return false;
-  }
+static void generatePawnMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
+  // TODO: single push
+  // TODO: double push
+  // TODO: captures
+  // TODO: promotions (by push and by capture)
+  // TODO: en passant
+}
 
-  if (curr.length() != 2 || targ.length() != 2) {
-    error = "invalid move: incorrect move length";
-    return false;
-  }
- 
-  std::string move = curr + targ;
-  for (int i = 0; i < 4; ++i) {
-    if (i % 2 != 0) {
-      if (move[i] - '1' < 0 || move[i] - '1' > 7) {
-        error = "invalid move: rank not in range";
-        return false;
-      }
-    }
-    else {
-      if(move[i] - 'a' < 0 || move[i] - 'a' > 7) {
-        error = "invalid move: file not in range";
-          return false;
-      }
-    }
-  }
+// ---- Leapers ----
 
-  int currFile = curr[0] - 'a';
-  int currRank = curr[1] - '1';
-  int targFile = targ[0] - 'a';
-  int targRank = targ[1] - '1';
+static void generateKnightMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
+  // TODO
+}
 
-  curr_square = sq_bb(currRank, currFile);
-  targ_square = sq_bb(targRank, targFile);
+static void generateKingMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
+  // TODO: normal moves
+  // TODO: castling (needs isSquareAttacked, leave until later)
+}
 
-  PieceInfo mover = getPieceType(board, curr_square);
- 
-  // validate white pawn move
-  if (mover.color == WHITE && mover.type == PAWN) {
-    int curr_rank = rank_of_bb(curr_square);
-    int targ_rank = rank_of_bb(targ_square);
-    int curr_file = file_of_bb(curr_square);
-    int targ_file = file_of_bb(targ_square);
+// ---- Sliders ----
 
-    if (board.sideToMove == BLACK) {
-      error = "invalid move: black cant move whites pieces!";
-      return false;
-    }
+static void generateBishopMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
+  // TODO
+}
 
-    if (curr_rank+1 == targ_rank && curr_file == targ_file) {
-      PieceInfo U1SquareInfo = getPieceType(board, targ_square);
-      if (U1SquareInfo.type != NONE) {
-        error = "invalid move: piece in the way!";
-        return false;
-      }
-      return true;
-    }
+static void generateRookMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
+  // TODO
+}
 
-    if (targ_rank == curr_rank+2) {
-      if (curr_rank == 1) {
-        PieceInfo U1SquareInfo = getPieceType(board, targ_square >> 8);
-        PieceInfo U2SquareInfo = getPieceType(board, targ_square);
-        if (U1SquareInfo.type != NONE || U2SquareInfo.type != NONE) {
-          error = "invalid move: piece in the way!";
-          return false;
-        }
-        return true;
-      }
-      else {
-        error = "invalid move: pawn cant move that far off starting square!";
-        return false;
-      }
-    }
-    else if (targ_rank < curr_rank) {
-      error = "invalid move: pawns cant move backward!";
-      return false;
-    }
-    else if (targ_rank > curr_rank+2) {
-      error = "invalid move: pawns cant move that far!";
-      return false;
-    }
+static void generateQueenMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
+  // TODO
+}
 
-    Bitboard LDiagCaptureSquare = 0ULL;
-    Bitboard RDiagCaptureSquare = 0ULL;
+// ---- Entry point ----
 
-    if (curr_rank < 7) {
-      if (curr_file != 0) LDiagCaptureSquare = sq_bb(curr_rank+1, curr_file-1); 
-      if (curr_file != 7) RDiagCaptureSquare = sq_bb(curr_rank+1, curr_file+1);
-    }
+void generateMoves(const BoardState& board, MoveList& moves) {
+  const Color color = board.sideToMove;
 
-    PieceInfo LDiagCaptureSquareInfo = getPieceType(board, LDiagCaptureSquare);
-    PieceInfo RDiagCaptureSquareInfo = getPieceType(board, RDiagCaptureSquare);
-
-    if ((targ_rank == curr_rank + 1) && (targ_file == curr_file-1)) {
-      if (LDiagCaptureSquareInfo.type == NONE) {
-        error = "invalid move: no piece to capture!";
-        return false;
-      }
-      else if (LDiagCaptureSquareInfo.color != BLACK) {
-        error = "invalid move: cant capture a friendly piece!";
-        return false;
-      }
-      return true;
-    } 
-    if ((targ_rank == curr_rank + 1) && (targ_file == curr_file+1)) {
-      if (RDiagCaptureSquareInfo.type == NONE) {
-        error = "invalid move: no piece to capture!";
-        return false;
-      }
-      else if (RDiagCaptureSquareInfo.color != BLACK) {
-        error = "invalid move: cant capture a friendly piece!";
-        return false;
-      }
-    }
-    else if (targ_file != curr_file) {
-      error = "invalid move: pawns cant move sideways!";
-      return false;
-    }
-  }
-  return true;
+  generatePawnMoves(board, color, moves);
+  generateKnightMoves(board, color, moves);
+  generateBishopMoves(board, color, moves);
+  generateRookMoves(board, color, moves);
+  generateQueenMoves(board, color, moves);
+  generateKingMoves(board, color, moves);
 }

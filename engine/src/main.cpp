@@ -1,5 +1,4 @@
 #include <iostream>
-#include <bitset>
 #include <string>
 
 #include "chess/types.hpp"
@@ -7,7 +6,6 @@
 #include "chess/display.hpp"
 #include "chess/input.hpp"
 #include "chess/board.hpp"
-#include "chess/movegen.hpp"
 
 int main() {
 
@@ -18,20 +16,20 @@ int main() {
 
   while (true) {
     std::string curr, targ;
-    Bitboard curr_square = 0;
-    Bitboard targ_square = 0;
-
-    std::string error;
-
     getMove(curr, targ, board);
-    while (!validMove(board, curr, targ, curr_square, targ_square, error)) {
+
+    u8 from = parseSquare(curr);
+    u8 to = parseSquare(targ);
+
+    if (from == NO_SQUARE || to == NO_SQUARE || from == to) {
       clear();
       printBoard(board);
-      std::cout << error << '\n';
-      getMove(curr, targ, board);
+      std::cout << "invalid input: expected two different squares, e.g. e2 e4\n";
+      continue;
     }
 
-    move(board, curr_square, targ_square);
+    // TODO: once generateMoves works, only play moves found in its MoveList
+    move(board, index2bitboard(from), index2bitboard(to));
     
     clear();
     printBoard(board);

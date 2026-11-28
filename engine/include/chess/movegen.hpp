@@ -1,8 +1,8 @@
 #pragma once
 
-#include <string>
+#include "chess/board.hpp"
+#include "chess/move.hpp"
 
-#include "types.hpp"
-#include "board.hpp"
-
-bool validMove(const BoardState& board, const std::string& curr, const std::string& targ, Bitboard& curr_square, Bitboard& targ_square, std::string& error);
+// Appends every pseudo-legal move for board.sideToMove to `moves`.
+// Pseudo-legal: follows piece movement rules, but may leave own king in check.
+void generateMoves(const BoardState& board, MoveList& moves);
