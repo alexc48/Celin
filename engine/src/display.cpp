@@ -5,6 +5,8 @@
 #include "chess/board.hpp"
 #include "chess/types.hpp"
 #include "chess/bitboard.hpp"
+#include "chess/move.hpp"
+#include "chess/input.hpp"
 
 
 
@@ -40,4 +42,9 @@ void printBoard(const BoardState& board) {
   }
   std::cout << '\n';
   std::cout << "  a b c d e f g h\n";
+}
+
+void printRandomMove(const Move& move) {
+  std::cout << "Random move: " <<  squareToString(move.curr_square) << " to "
+            << squareToString(move.targ_square) << "\n";
 }
