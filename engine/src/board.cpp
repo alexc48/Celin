@@ -17,7 +17,7 @@ BoardState::BoardState() {
   pieces[BLACK][KING] = sq_bb(7, 4);
 }
 
-PieceInfo getPieceType(BoardState board, Bitboard bit) {
+PieceInfo getPieceType(const BoardState& board, Bitboard bit) {
 
   for (int color = 0; color < 2; ++color) {
     for (int piece = 0; piece < 6; ++piece) {

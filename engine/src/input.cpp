@@ -16,6 +16,13 @@ u8 parseSquare(const std::string& text) {
   return sq(rank, file);
 }
 
+std::string squareToString(u8 square) {
+  if (square >= 64) return "??";
+  int rank = rank_of(square);
+  int file = file_of(square);
+  return std::string(1, 'a' + file) + std::to_string(rank + 1);
+}
+
 void getMove(std::string& curr, std::string& targ, const BoardState& board) {
   std::cout << "Move #" << board.fullMoveCount<< '\n';
   std::cout << ((board.sideToMove == WHITE) ? "Whites Move: " : "Blacks Move: ") << std::endl;

@@ -6,15 +6,27 @@
 #include "chess/display.hpp"
 #include "chess/input.hpp"
 #include "chess/board.hpp"
+#include "chess/movegen.hpp"
+#include "chess/move.hpp"
 
 int main() {
 
   initDisplay(); 
   clear();
   BoardState board;
+
   printBoard(board);
 
   while (true) {
+  MoveList moves;
+  generateMoves(board, moves);
+
+  for (std::size_t i = 0; i < moves.count; ++i) {
+    const Move& move = moves.moves[i];
+    std::cout << "Move " << i << ": from " << squareToString(move.curr_square)
+              << " to " << squareToString(move.targ_square) << "\n";
+  }
+
     std::string curr, targ;
     getMove(curr, targ, board);
 
