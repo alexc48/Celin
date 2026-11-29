@@ -20,7 +20,7 @@ std::string squareToString(u8 square) {
   if (square >= 64) return "??";
   int rank = rank_of(square);
   int file = file_of(square);
-  return std::string(1, 'a' + file) + std::to_string(rank + 1);
+  return std::string(1, static_cast<char>('a' + file)) + std::to_string(rank + 1);
 }
 
 void getMove(std::string& curr, std::string& targ, const BoardState& board) {
