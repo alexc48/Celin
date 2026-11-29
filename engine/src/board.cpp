@@ -48,7 +48,7 @@ void move(BoardState& board, Bitboard curr_square, Bitboard targ_square) {
    board.pieces[mover.color][mover.type] |= targ_square;
 
    if (board.sideToMove == BLACK) board.fullMoveCount++;
-   board.sideToMove = Color(1-board.sideToMove);
+   board.sideToMove = opposite(board.sideToMove);
 }
 
 Bitboard occupancy(const BoardState& board, Color color) {

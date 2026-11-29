@@ -13,7 +13,7 @@
 static void generatePawnMoves(const BoardState& board, Color color, MoveList& moves) {
 
   Bitboard own_occ = occupancy(board, color);
-  Bitboard enemy_occ = occupancy(board, Color(1-color));
+  Bitboard enemy_occ = occupancy(board, opposite(color));
   Bitboard occ = own_occ | enemy_occ;
 
   Bitboard pawns = board.pieces[color][PAWN];

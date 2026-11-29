@@ -23,4 +23,9 @@ struct PieceInfo {
 };
 
 using Bitboard = u64;
+
 constexpr u8 NO_SQUARE = 255;
+
+constexpr Color opposite(Color c) {
+  return Color(1-c);
+}
