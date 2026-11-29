@@ -1,3 +1,5 @@
+#include <bit>
+
 #include "chess/movegen.hpp"
 
 #include "chess/bitboard.hpp"
@@ -10,31 +12,34 @@
 
 static void generatePawnMoves(const BoardState& board, Color color, MoveList& moves) {
 
-  // TODO: use known pawn bitboards to iterate over pawns instead of iterating over all squares
+  Bitboard own_occ = occupancy(board, color);
+  Bitboard enemy_occ = occupancy(board, Color(1-color));
+  Bitboard occ = own_occ | enemy_occ;
 
-  for (u8 curr_square = 0; curr_square < 64; ++curr_square) {
-    PieceInfo piece = getPieceType(board, index2bitboard(curr_square));
-    if (piece.type == PAWN) {
+  Bitboard pawns = board.pieces[color][PAWN];
 
-      // TODO: single push
+  int single_push = (color == WHITE ? 8 : -8);
 
-      u8 forward_square = curr_square + static_cast<u8>(piece.color == WHITE ? 8 : -8);
-      if (forward_square < 64 && getPieceType(board, index2bitboard(forward_square)).type == NONE && (color == piece.color)) {
-        moves.addMove(curr_square, forward_square);
-      }
+  while (pawns != 0) {
+    u8 curr_square = static_cast<u8>(std::countr_zero(pawns));
+    pawns &= pawns - 1;
 
-      // TODO: double push
-
-
-
-      // TODO: captures
-
-
-      // TODO: promotions (by push and by capture)
-
-
-      // TODO: en passant
+    // single push
+    u8 forward_square = static_cast<u8>((curr_square + single_push));
+    if (forward_square < 64 && !(occ & index2bitboard(forward_square))) {
+      moves.addMove(curr_square, forward_square);
     }
+
+    // TODO: double push
+
+
+    // TODO: captures
+
+
+    // TODO: promotions (by push and by capture)
+
+
+    // TODO: en passant
   }
 }
 
