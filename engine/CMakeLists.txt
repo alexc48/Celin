@@ -15,4 +15,8 @@ add_executable(main
     src/movegen.cpp)
 
 target_include_directories(main PRIVATE include)
-target_compile_options(main PRIVATE -Wall -Wextra -Wshadow -Wconversion)
+if(MSVC)
+    target_compile_options(main PRIVATE /W4 /permissive- /utf-8)
+else()
+    target_compile_options(main PRIVATE -Wall -Wextra -Wshadow -Wconversion)
+endif()
