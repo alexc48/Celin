@@ -1,4 +1,5 @@
 #include <string>
+#include <sstream>
 #include <iostream>
 #include <cstdlib>
 
@@ -26,7 +27,11 @@ std::string squareToString(u8 square) {
 void getMove(std::string& curr, std::string& targ, const BoardState& board) {
   std::cout << "Move #" << board.fullMoveCount<< '\n';
   std::cout << ((board.sideToMove == WHITE) ? "Whites Move: " : "Blacks Move: ") << std::endl;
-  if (!(std::cin >> curr >> targ)) {
-    std::exit(0); 
+
+  std::string line;
+  if (!std::getline(std::cin, line)) {
+    std::exit(0);
   }
+
+  std::istringstream(line) >> curr >> targ;
 }
