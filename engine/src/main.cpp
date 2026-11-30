@@ -26,6 +26,8 @@ int main() {
   MoveList moves;
   generateMoves(board, moves);
 
+  std::cout << "Available moves: " << moves.count << "\n";
+
   Move random_move;
   if (moves.count > 0) {
     std::uniform_int_distribution<std::size_t> dist(0, moves.count - 1);
@@ -33,11 +35,7 @@ int main() {
     printRandomMove(random_move);
   }
 
-  for (std::size_t i = 0; i < moves.count; ++i) {
-    const Move& move = moves.moves[i];
-    std::cout << "Move " << i << ": from " << squareToString(move.curr_square)
-              << " to " << squareToString(move.targ_square) << "\n";
-  }
+  //printMoveList(moves);
 
   printBoard(board);
   std::string curr, targ;

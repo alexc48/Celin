@@ -48,3 +48,11 @@ void printRandomMove(const Move& move) {
   std::cout << "Random move: " <<  squareToString(move.curr_square) << " to "
             << squareToString(move.targ_square) << "\n";
 }
+
+void printMoveList(const MoveList& moves) {
+  for (std::size_t i = 0; i < moves.count; ++i) {
+    const Move& move = moves.moves[i];
+    std::cout << "Move " << i << ": from " << squareToString(move.curr_square)
+              << " to " << squareToString(move.targ_square) << "\n";
+  }
+}
