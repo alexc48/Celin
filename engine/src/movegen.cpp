@@ -19,6 +19,9 @@ static void generatePawnMoves(const BoardState& board, Color color, MoveList& mo
   Bitboard pawns = board.pieces[color][PAWN];
 
   int single_push = (color == WHITE ? 8 : -8);
+  int double_push = (color == WHITE ? 16 : -16);
+
+  int start_rank = (color == WHITE ? 1 : 6);
 
   while (pawns != 0) {
     u8 curr_square = static_cast<u8>(std::countr_zero(pawns));
@@ -28,10 +31,15 @@ static void generatePawnMoves(const BoardState& board, Color color, MoveList& mo
     u8 forward_square = static_cast<u8>((curr_square + single_push));
     if (forward_square < 64 && !(occ & index2bitboard(forward_square))) {
       moves.addMove(curr_square, forward_square);
+
+      // double push
+      if (rank_of(curr_square) == start_rank) {
+        u8 double_forward_square = static_cast<u8>((curr_square + double_push));
+        if (!(occ & index2bitboard(double_forward_square))) {
+          moves.addMove(curr_square, double_forward_square, NONE, DOUBLE_PAWN_PUSH);
+        }
+      }
     }
-
-    // TODO: double push
-
 
     // TODO: captures
 
