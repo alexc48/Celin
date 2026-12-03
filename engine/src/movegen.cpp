@@ -25,6 +25,8 @@ static void generatePawnMoves(const BoardState& board, Color color, MoveList& mo
 
   while (pawns != 0) {
     u8 curr_square = static_cast<u8>(std::countr_zero(pawns));
+    u8 curr_file = file_of(curr_square);
+
     pawns &= pawns - 1;
 
     // single push
@@ -41,7 +43,17 @@ static void generatePawnMoves(const BoardState& board, Color color, MoveList& mo
       }
     }
 
-    // TODO: captures
+    //captures
+    if (curr_file != 0) {
+      u8 left_capture_square = static_cast<u8>(forward_square-1);
+      if (index2bitboard(left_capture_square) & enemy_occ)
+        moves.addMove(curr_square, left_capture_square);
+    }
+    if (curr_file != 7) {
+      u8 right_capture_square = static_cast<u8>(forward_square+1);
+      if (index2bitboard(right_capture_square) & enemy_occ)
+        moves.addMove(curr_square, right_capture_square);
+    }
 
 
     // TODO: promotions (by push and by capture)
