@@ -24,11 +24,11 @@ constexpr int file_of_bb(Bitboard bb) {
   return std::countr_zero(bb) & 7;
 }
 
-constexpr int rank_of(u8 index) {
+constexpr u8 rank_of(u8 index) {
   return index >> 3;
 }
 
-constexpr int file_of(u8 index) {
+constexpr u8 file_of(u8 index) {
   return index & 7;
 }
 
