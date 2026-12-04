@@ -65,8 +65,33 @@ static void generatePawnMoves(const BoardState& board, Color color, MoveList& mo
 
 // ---- Leapers ----
 
-static void generateKnightMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
-  // TODO
+static void generateKnightMoves(const BoardState& board, Color color, MoveList& moves) {
+
+  Bitboard own_occ = occupancy(board, color);
+
+  Bitboard Knights = board.pieces[color][KNIGHT];
+
+  constexpr int KNIGHT_ATTACKS[8][2] = {
+    {2,1}, {1,2}, {-1,2}, {-2,1}, 
+    {-2,-1}, {-1, -2}, {1, -2}, {2, -1}
+  };
+
+  while (Knights != 0) {
+
+    u8 curr_square = static_cast<u8>(std::countr_zero(Knights));
+    Knights &= Knights - 1;
+
+    u8 curr_file = file_of(curr_square);
+
+    for (int i = 0; i < 8; ++i) {
+      u8 targ_square = curr_square + static_cast<u8>((KNIGHT_ATTACKS[i][0]*8) + KNIGHT_ATTACKS[i][1]);
+      u8 targ_file = file_of(targ_square);
+      if (targ_square < 64 && std::abs(int(targ_file) - int(curr_file)) <= 2){
+        if ((index2bitboard(targ_square) & own_occ) == 0) moves.addMove(curr_square, targ_square);
+      }
+    }
+  }
+
 }
 
 static void generateKingMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
