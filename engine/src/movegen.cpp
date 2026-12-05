@@ -94,8 +94,27 @@ static void generateKnightMoves(const BoardState& board, Color color, MoveList& 
 
 }
 
-static void generateKingMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
-  // TODO: normal moves
+static void generateKingMoves(const BoardState& board, Color color, MoveList& moves) {
+
+  constexpr int KING_OFFSETS[8] = {-9, -8, -7, 1, -1, 9, 8, 7 };
+
+  //normal moves
+  Bitboard own_occ = occupancy(board, color);
+  Bitboard King = board.pieces[color][KING];
+
+  if (!King) return;
+  u8 curr_square = static_cast<u8>(std::countr_zero(King));
+
+  for (int off : KING_OFFSETS) {
+    int targ_square = curr_square + off;
+    if (targ_square < 0 || targ_square >= 64) continue;
+    if (std::abs(int(file_of(curr_square)) - int(file_of(static_cast<u8>(targ_square)))) > 1) continue;
+    if (own_occ & index2bitboard(static_cast<u8>(targ_square))) continue;
+
+    // TODO: needs isSquareAttacked
+    moves.addMove(curr_square, static_cast<u8>(targ_square)); 
+  }
+
   // TODO: castling (needs isSquareAttacked, leave until later)
 }
 
