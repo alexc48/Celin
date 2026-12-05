@@ -34,14 +34,14 @@ void move(BoardState& board, Bitboard curr_square, Bitboard targ_square) {
   PieceInfo mover = getPieceType(board, curr_square);
   PieceInfo victim = getPieceType(board, targ_square);
 
-  if (mover.type == NONE) return;
 
   if (victim.type != NONE) board.pieces[victim.color][victim.type] &= ~targ_square;
 
   PieceType original_type = mover.type;
 
-  if (mover.type == PAWN && mover.color == WHITE) {
-    if (rank_of_bb(targ_square) == 7) mover.type = QUEEN;
+  if (mover.type == PAWN) {
+    int promotion_rank = (mover.color == WHITE ? 7 : 0);  
+    if (rank_of_bb(targ_square) == promotion_rank) mover.type = QUEEN;
   }
 
    board.pieces[mover.color][original_type] &= ~curr_square;
