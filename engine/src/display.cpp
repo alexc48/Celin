@@ -27,10 +27,6 @@ void initDisplay() {
   #endif
 }
 
-void clear() {
-    std::cout <<  "\033[2J\033[H" << std::flush;
-}
-
 void printBoard(const BoardState& board) {
   for (int rank = 7; rank >= 0; --rank) {
     std::cout << '\n';
