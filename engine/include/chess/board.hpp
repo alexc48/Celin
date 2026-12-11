@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string>
+
 #include "chess/types.hpp"
 
 struct BoardState {
@@ -12,7 +14,7 @@ struct BoardState {
   bool blackCanCastleKingside = true;
   bool blackCanCastleQueenside = true;
   u16 fullMoveCount = 1;
-  BoardState();
+  BoardState(std::string fen);
 };
 
 PieceInfo getPieceType(const BoardState& board, Bitboard bit);

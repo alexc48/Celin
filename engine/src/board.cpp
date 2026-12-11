@@ -1,20 +1,36 @@
+#include <iostream>
+#include <sstream>
+#include <vector>
+#include <string>
+
 #include "chess/bitboard.hpp"
 #include "chess/board.hpp"
 #include "chess/types.hpp"
 
-BoardState::BoardState() {
-  pieces[WHITE][PAWN] = 0xFFULL << 8;
-  pieces[BLACK][PAWN] = 0xFFULL << 48;
-  pieces[WHITE][KNIGHT] = sq_bb(0, 1) | sq_bb(0, 6);
-  pieces[BLACK][KNIGHT] = sq_bb(7, 1) | sq_bb(7, 6);
-  pieces[WHITE][BISHOP] = sq_bb(0,2) | sq_bb(0, 5);
-  pieces[BLACK][BISHOP] = sq_bb(7,2) | sq_bb(7, 5);
-  pieces[WHITE][ROOK] = sq_bb(0,0) | sq_bb(0,7);
-  pieces[BLACK][ROOK] = sq_bb(7, 0) | sq_bb(7, 7);
-  pieces[WHITE][QUEEN] = sq_bb(0, 3);
-  pieces[BLACK][QUEEN] = sq_bb(7, 3);
-  pieces[WHITE][KING] = sq_bb(0, 4);
-  pieces[BLACK][KING] = sq_bb(7, 4);
+BoardState::BoardState(std::string fen) {
+  //eg. r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+
+  std::istringstream iss(fen);
+  std::vector<std::string> fields;
+  std::string field;
+
+  while (iss >> field) {
+    fields.push_back(field);
+  }
+
+  //fields[0] pieces
+
+  //fields[1] who to move
+  sideToMove = (fields[1] == "w") ? WHITE : BLACK;
+
+  //fields[2] castling rights
+
+  //field[3] enpassant square
+
+  //field[4] half moves
+
+  //field[5] full moves
+
 }
 
 PieceInfo getPieceType(const BoardState& board, Bitboard bit) {

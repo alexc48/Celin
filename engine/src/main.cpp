@@ -15,19 +15,12 @@ int main() {
 
   initDisplay();
 
-  std::string FEN_pieces, FEN_to_move, FEN_castling_rights,
-              FEN_enpassant_square, FEN_half_move, FEN_full_move;
-  std::cin >> FEN_pieces >> FEN_to_move >> FEN_castling_rights
-           >> FEN_enpassant_square >> FEN_half_move >> FEN_full_move;
+  std::string fen;
+  std::getline(std::cin, fen);
 
-  std::cout << "Pieces: " << FEN_pieces << '\n'
-            << "Side to move: " << FEN_to_move << '\n'
-            << "Castling Rights: " << FEN_castling_rights << '\n'
-            << "Enpassant square: " << FEN_enpassant_square << '\n'
-            << "Half Moves: " << FEN_full_move << '\n'
-            << "Full Moves: " << FEN_half_move << '\n';
-
-  BoardState board;
+  BoardState board(fen);
+  
+  (board.sideToMove == WHITE) ? std::cout << "White To Move\n" : std::cout << "Black To Move\n";
   printBoard(board);
 
   MoveList moves;
