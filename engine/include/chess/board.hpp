@@ -13,7 +13,8 @@ struct BoardState {
   bool whiteCanCastleQueenside = true;
   bool blackCanCastleKingside = true;
   bool blackCanCastleQueenside = true;
-  u16 fullMoveCount = 1;
+  u16 fullMoveCount = 0;
+  u16 halfMoveCount = 0;
   BoardState(std::string fen);
 };
 
