@@ -9,10 +9,10 @@ struct BoardState {
 
   Color sideToMove = WHITE;
   u8 enpassantSquare = NO_SQUARE;
-  bool whiteCanCastleKingside = true;
-  bool whiteCanCastleQueenside = true;
-  bool blackCanCastleKingside = true;
-  bool blackCanCastleQueenside = true;
+  bool whiteCanCastleKingside = false;
+  bool whiteCanCastleQueenside = false;
+  bool blackCanCastleKingside = false;
+  bool blackCanCastleQueenside = false;
   u16 fullMoveCount = 0;
   u16 halfMoveCount = 0;
   BoardState(std::string fen);
