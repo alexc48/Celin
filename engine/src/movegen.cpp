@@ -46,20 +46,17 @@ static void generatePawnMoves(const BoardState& board, Color color, MoveList& mo
     //captures
     if (curr_file != 0) {
       u8 left_capture_square = static_cast<u8>(forward_square-1);
-      if (index2bitboard(left_capture_square) & enemy_occ)
+      if ((index2bitboard(left_capture_square) & enemy_occ) || (index2bitboard(left_capture_square) & index2bitboard(board.enpassantSquare)))
         moves.addMove(curr_square, left_capture_square);
     }
     if (curr_file != 7) {
       u8 right_capture_square = static_cast<u8>(forward_square+1);
-      if (index2bitboard(right_capture_square) & enemy_occ)
+      if ((index2bitboard(right_capture_square) & enemy_occ) || (index2bitboard(right_capture_square) & index2bitboard(board.enpassantSquare)))
         moves.addMove(curr_square, right_capture_square);
     }
 
-
     // TODO: promotions (by push and by capture)
 
-
-    // TODO: en passant
   }
 }
 
