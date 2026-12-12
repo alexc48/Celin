@@ -43,16 +43,16 @@ BoardState::BoardState(std::string fen) {
   //fields[2] castling rights e.g. "KQkq"
   for (char c : fields[2]) {
     switch (c) {
-      case 'K': 
+      case 'k': 
         blackCanCastleKingside = true;
         break;
-      case 'Q':
+      case 'q':
         blackCanCastleQueenside = true;
         break ;
-      case 'k':
+      case 'K':
         whiteCanCastleKingside = true;
         break;
-      case 'q':
+      case 'Q':
         whiteCanCastleQueenside = true;
         break;
       default:
