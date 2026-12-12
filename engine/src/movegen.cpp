@@ -117,17 +117,13 @@ static void generateKingMoves(const BoardState& board, Color color, MoveList& mo
 
 // ---- Sliders ----
 
-// Walks from `from` one step of `offset` at a time until it hits the board edge or a piece.
-// Adds every empty square, plus the first enemy piece it hits (a capture).
 static void slide(u8 from, int offset, Bitboard own_occ, Bitboard enemy_occ, MoveList& moves) {
   int prev = from;
 
   while (true) {
     int targ = prev + offset;
 
-    // off the top/bottom of the board
     if (targ < 0 || targ >= 64) break;
-    // wrapped around the left/right edge (a real step never changes file by more than 1)
     if (std::abs(int(file_of(static_cast<u8>(prev))) - int(file_of(static_cast<u8>(targ)))) > 1) break;
 
     Bitboard targ_bb = index2bitboard(static_cast<u8>(targ));
