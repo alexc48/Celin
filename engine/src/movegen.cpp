@@ -117,7 +117,32 @@ static void generateKingMoves(const BoardState& board, Color color, MoveList& mo
 
 // ---- Sliders ----
 
+// Walks from `from` one step of `offset` at a time until it hits the board edge or a piece.
+// Adds every empty square, plus the first enemy piece it hits (a capture).
+static void slide(u8 from, int offset, Bitboard own_occ, Bitboard enemy_occ, MoveList& moves) {
+  int prev = from;
+
+  while (true) {
+    int targ = prev + offset;
+
+    // off the top/bottom of the board
+    if (targ < 0 || targ >= 64) break;
+    // wrapped around the left/right edge (a real step never changes file by more than 1)
+    if (std::abs(int(file_of(static_cast<u8>(prev))) - int(file_of(static_cast<u8>(targ)))) > 1) break;
+
+    Bitboard targ_bb = index2bitboard(static_cast<u8>(targ));
+    if (targ_bb & own_occ) break;
+
+    moves.addMove(from, static_cast<u8>(targ));
+    if (targ_bb & enemy_occ) break;
+
+    prev = targ;
+  }
+}
+
 static void generateBishopMoves(const BoardState& board, Color color, MoveList& moves) {
+
+  constexpr int BISHOP_DIRECTIONS[4] = {-9, 7, 9, -7}; // BL, TL, TR, BR
 
   Bitboard enemy_occ = occupancy(board, opposite(color));
   Bitboard own_occ = occupancy(board, color);
@@ -126,88 +151,10 @@ static void generateBishopMoves(const BoardState& board, Color color, MoveList& 
 
   while (Bishop != 0) {
     u8 init = static_cast<u8>(std::countr_zero(Bishop));
-    u8 walk = init;
     Bishop &= Bishop-1;
 
-    // TODO: function to combine these
-    //BL
-    for (u8 count = 1; count < 9; ++count) {
-      u8 targ_square = init - 9*count;
-      u8 curr_file = file_of(walk);
-      u8 targ_file = file_of(targ_square);
-
-      if (targ_square < 64 && std::abs(int(curr_file) - int(targ_file)) < 2) {
-        // valid square now check if there is a piece there
-        if (index2bitboard(targ_square) & own_occ) break;
-        else if (index2bitboard(targ_square) & enemy_occ) {
-          moves.addMove(init, targ_square);
-          break;
-        } else {
-            moves.addMove(init, targ_square);
-            walk = targ_square;
-        }
-      }
-      else break; 
-    }
-    walk = init;
-    //TL
-    for (u8 count = 1; count < 9; ++count) {
-      u8 targ_square = init + 7*count;
-      u8 curr_file = file_of(walk);
-      u8 targ_file = file_of(targ_square);
-
-      if (targ_square < 64 && std::abs(int(curr_file) - int(targ_file)) < 2) {
-        // valid square now check if there is a piece there
-        if (index2bitboard(targ_square) & own_occ) break;
-        else if (index2bitboard(targ_square) & enemy_occ) {
-          moves.addMove(init, targ_square);
-          break;
-        } else {
-            moves.addMove(init, targ_square);
-            walk = targ_square;
-        }
-      }
-      else break; 
-    }
-    walk = init;
-    //TR
-    for (u8 count = 1; count < 9; ++count) {
-      u8 targ_square = init + 9*count;
-      u8 curr_file = file_of(walk);
-      u8 targ_file = file_of(targ_square);
-
-      if (targ_square < 64 && std::abs(int(curr_file) - int(targ_file)) < 2) {
-        // valid square now check if there is a piece there
-        if (index2bitboard(targ_square) & own_occ) break;
-        else if (index2bitboard(targ_square) & enemy_occ) {
-          moves.addMove(init, targ_square);
-          break;
-        } else {
-            moves.addMove(init, targ_square);
-            walk = targ_square;
-        }
-      }
-      else break; 
-    }
-    walk = init;
-    //BR
-    for (u8 count = 1; count < 9; ++count) {
-      u8 targ_square = init - 7*count;
-      u8 curr_file = file_of(walk);
-      u8 targ_file = file_of(targ_square);
-
-      if (targ_square < 64 && std::abs(int(curr_file) - int(targ_file)) < 2) {
-        // valid square now check if there is a piece there
-        if (index2bitboard(targ_square) & own_occ) break;
-        else if (index2bitboard(targ_square) & enemy_occ) {
-          moves.addMove(init, targ_square);
-          break;
-        } else {
-            moves.addMove(init, targ_square);
-            walk = targ_square;
-        }
-      }
-      else break; 
+    for (int dir : BISHOP_DIRECTIONS) {
+      slide(init, dir, own_occ, enemy_occ, moves);
     }
   }
 }
