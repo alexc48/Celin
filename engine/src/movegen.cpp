@@ -66,17 +66,17 @@ static void generateKnightMoves(const BoardState& board, Color color, MoveList& 
 
   Bitboard own_occ = occupancy(board, color);
 
-  Bitboard Knights = board.pieces[color][KNIGHT];
+  Bitboard knights = board.pieces[color][KNIGHT];
 
   constexpr int KNIGHT_ATTACKS[8][2] = {
     {2,1}, {1,2}, {-1,2}, {-2,1}, 
     {-2,-1}, {-1, -2}, {1, -2}, {2, -1}
   };
 
-  while (Knights != 0) {
+  while (knights != 0) {
 
-    u8 curr_square = static_cast<u8>(std::countr_zero(Knights));
-    Knights &= Knights - 1;
+    u8 curr_square = static_cast<u8>(std::countr_zero(knights));
+    knights &= knights - 1;
 
     u8 curr_file = file_of(curr_square);
 
@@ -97,10 +97,10 @@ static void generateKingMoves(const BoardState& board, Color color, MoveList& mo
 
   //normal moves
   Bitboard own_occ = occupancy(board, color);
-  Bitboard King = board.pieces[color][KING];
+  Bitboard king = board.pieces[color][KING];
 
-  if (!King) return;
-  u8 curr_square = static_cast<u8>(std::countr_zero(King));
+  if (!king) return;
+  u8 curr_square = static_cast<u8>(std::countr_zero(king));
 
   for (int off : KING_OFFSETS) {
     int targ_square = curr_square + off;
@@ -143,11 +143,11 @@ static void generateBishopMoves(const BoardState& board, Color color, MoveList& 
   Bitboard enemy_occ = occupancy(board, opposite(color));
   Bitboard own_occ = occupancy(board, color);
 
-  Bitboard Bishop = board.pieces[color][BISHOP];
+  Bitboard bishops = board.pieces[color][BISHOP];
 
-  while (Bishop != 0) {
-    u8 init = static_cast<u8>(std::countr_zero(Bishop));
-    Bishop &= Bishop-1;
+  while (bishops != 0) {
+    u8 init = static_cast<u8>(std::countr_zero(bishops));
+    bishops &= bishops-1;
 
     for (int dir : BISHOP_DIRECTIONS) {
       slide(init, dir, own_occ, enemy_occ, moves);
@@ -162,11 +162,11 @@ static void generateRookMoves(const BoardState& board, Color color, MoveList& mo
   Bitboard enemy_occ = occupancy(board, opposite(color));
   Bitboard own_occ = occupancy(board, color);
 
-  Bitboard Rook = board.pieces[color][ROOK];
+  Bitboard rooks = board.pieces[color][ROOK];
 
-  while (Rook != 0) {
-    u8 init = static_cast<u8>(std::countr_zero(Rook));
-    Rook &= Rook-1;
+  while (rooks != 0) {
+    u8 init = static_cast<u8>(std::countr_zero(rooks));
+    rooks &= rooks-1;
 
     for (int dir : ROOK_DIRECTIONS) {
       slide(init, dir, own_occ, enemy_occ, moves);
