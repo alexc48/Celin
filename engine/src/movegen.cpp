@@ -155,8 +155,23 @@ static void generateBishopMoves(const BoardState& board, Color color, MoveList& 
   }
 }
 
-static void generateRookMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
-  // TODO
+static void generateRookMoves(const BoardState& board, Color color, MoveList& moves) {
+  
+  constexpr int ROOK_DIRECTIONS[4] = {-1, 1, 8, -8}; //L, R, U, D
+
+  Bitboard enemy_occ = occupancy(board, opposite(color));
+  Bitboard own_occ = occupancy(board, color);
+
+  Bitboard Rook = board.pieces[color][ROOK];
+
+  while (Rook != 0) {
+    u8 init = static_cast<u8>(std::countr_zero(Rook));
+    Rook &= Rook-1;
+
+    for (int dir : ROOK_DIRECTIONS) {
+      slide(init, dir, own_occ, enemy_occ, moves);
+    }
+  }
 }
 
 static void generateQueenMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
