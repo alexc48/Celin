@@ -117,8 +117,99 @@ static void generateKingMoves(const BoardState& board, Color color, MoveList& mo
 
 // ---- Sliders ----
 
-static void generateBishopMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
-  // TODO
+static void generateBishopMoves(const BoardState& board, Color color, MoveList& moves) {
+
+  Bitboard enemy_occ = occupancy(board, opposite(color));
+  Bitboard own_occ = occupancy(board, color);
+
+  Bitboard Bishop = board.pieces[color][BISHOP];
+
+  while (Bishop != 0) {
+    u8 init = static_cast<u8>(std::countr_zero(Bishop));
+    u8 walk = init;
+    Bishop &= Bishop-1;
+
+    // TODO: function to combine these
+    //BL
+    for (u8 count = 1; count < 9; ++count) {
+      u8 targ_square = init - 9*count;
+      u8 curr_file = file_of(walk);
+      u8 targ_file = file_of(targ_square);
+
+      if (targ_square < 64 && std::abs(int(curr_file) - int(targ_file)) < 2) {
+        // valid square now check if there is a piece there
+        if (index2bitboard(targ_square) & own_occ) break;
+        else if (index2bitboard(targ_square) & enemy_occ) {
+          moves.addMove(init, targ_square);
+          break;
+        } else {
+            moves.addMove(init, targ_square);
+            walk = targ_square;
+        }
+      }
+      else break; 
+    }
+    walk = init;
+    //TL
+    for (u8 count = 1; count < 9; ++count) {
+      u8 targ_square = init + 7*count;
+      u8 curr_file = file_of(walk);
+      u8 targ_file = file_of(targ_square);
+
+      if (targ_square < 64 && std::abs(int(curr_file) - int(targ_file)) < 2) {
+        // valid square now check if there is a piece there
+        if (index2bitboard(targ_square) & own_occ) break;
+        else if (index2bitboard(targ_square) & enemy_occ) {
+          moves.addMove(init, targ_square);
+          break;
+        } else {
+            moves.addMove(init, targ_square);
+            walk = targ_square;
+        }
+      }
+      else break; 
+    }
+    walk = init;
+    //TR
+    for (u8 count = 1; count < 9; ++count) {
+      u8 targ_square = init + 9*count;
+      u8 curr_file = file_of(walk);
+      u8 targ_file = file_of(targ_square);
+
+      if (targ_square < 64 && std::abs(int(curr_file) - int(targ_file)) < 2) {
+        // valid square now check if there is a piece there
+        if (index2bitboard(targ_square) & own_occ) break;
+        else if (index2bitboard(targ_square) & enemy_occ) {
+          moves.addMove(init, targ_square);
+          break;
+        } else {
+            moves.addMove(init, targ_square);
+            walk = targ_square;
+        }
+      }
+      else break; 
+    }
+    walk = init;
+    //BR
+    for (u8 count = 1; count < 9; ++count) {
+      u8 targ_square = init - 7*count;
+      u8 curr_file = file_of(walk);
+      u8 targ_file = file_of(targ_square);
+
+      if (targ_square < 64 && std::abs(int(curr_file) - int(targ_file)) < 2) {
+        // valid square now check if there is a piece there
+        if (index2bitboard(targ_square) & own_occ) break;
+        else if (index2bitboard(targ_square) & enemy_occ) {
+          moves.addMove(init, targ_square);
+          break;
+        } else {
+            moves.addMove(init, targ_square);
+            walk = targ_square;
+        }
+      }
+      else break; 
+    }
+  }
 }
 
 static void generateRookMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
