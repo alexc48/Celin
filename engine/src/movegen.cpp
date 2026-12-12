@@ -7,6 +7,11 @@
 #include "chess/move.hpp"
 #include "chess/types.hpp"
 
+// TODO isSquareAttacked()
+bool isSquareAttacked(u8 sq) {
+  return 1;
+}
+
 // Each generator handles one piece type for either color.
 // ---- Pawns ----
 
