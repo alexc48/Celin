@@ -174,8 +174,23 @@ static void generateRookMoves(const BoardState& board, Color color, MoveList& mo
   }
 }
 
-static void generateQueenMoves(const BoardState& /*board*/, Color /*color*/, MoveList& /*moves*/) {
-  // TODO
+static void generateQueenMoves(const BoardState& board, Color color, MoveList& moves) {
+  
+  constexpr int QUEEN_DIRECTIONS[8] = {-1, 1, 8, -8, -9, 7, 9, -7}; // L,R,U,D,BL,TL,TR,BR
+
+  Bitboard enemy_occ = occupancy(board, opposite(color));
+  Bitboard own_occ = occupancy(board, color);
+
+  Bitboard queens = board.pieces[color][QUEEN];
+
+  while (queens != 0) {
+    u8 init = static_cast<u8>(std::countr_zero(queens));
+    queens &= queens-1;
+
+    for (int dir : QUEEN_DIRECTIONS) {
+      slide(init, dir, own_occ, enemy_occ, moves);
+    }
+  }
 }
 
 // ---- Entry point ----
