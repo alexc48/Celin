@@ -7,6 +7,7 @@
 #include "chess/board.hpp"
 #include "chess/movegen.hpp"
 #include "chess/move.hpp"
+#include "chess/input.hpp"
 
 int main() {
 
@@ -20,8 +21,8 @@ int main() {
 
   BoardState board(fen);
   
-  (board.sideToMove == WHITE) ? std::cout << "White To Move\n" : std::cout << "Black To Move\n";
   printBoard(board);
+  printBoardState(board);
 
   MoveList moves;
   generateMoves(board, moves);

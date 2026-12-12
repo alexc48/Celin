@@ -40,6 +40,19 @@ void printBoard(const BoardState& board) {
   std::cout << "  a b c d e f g h\n";
 }
 
+void printBoardState(const BoardState& board) {
+  (board.sideToMove == WHITE) ? std::cout << "White To Move\n" : std::cout << "Black To Move\n";
+
+  if (board.blackCanCastleKingside) std::cout << "Black Can Castle King Side\n";
+  if (board.blackCanCastleQueenside) std::cout << "Black Can Castle queen Side\n";
+  if (board.whiteCanCastleKingside) std::cout << "White Can Castle King Side\n";
+  if (board.whiteCanCastleQueenside) std::cout << "White Can Castle queen Side\n";
+
+  if (board.enpassantSquare != NO_SQUARE) std::cout << "enpassant square: " << squareToString(board.enpassantSquare) << '\n';
+  std::cout << "Half Moves: " << board.halfMoveCount << '\n';
+  std::cout << "Full Moves: " << board.fullMoveCount << '\n';
+}
+
 void printRandomMove(const Move& move) {
   std::cout << "Random move: " <<  squareToString(move.curr_square) << " to "
             << squareToString(move.targ_square) << "\n";
