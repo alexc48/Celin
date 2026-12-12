@@ -1,7 +1,6 @@
 #include <iostream>
 #include <string>
 
-#include "chess/display.hpp"
 #include "chess/board.hpp"
 #include "chess/types.hpp"
 #include "chess/bitboard.hpp"

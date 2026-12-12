@@ -1,6 +1,7 @@
 #include <string>
 
 #include "chess/input.hpp"
+
 #include "chess/bitboard.hpp"
 
 u8 parseSquare(const std::string& text) {

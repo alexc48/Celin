@@ -5,6 +5,7 @@
 #include <cassert>
 
 #include "chess/bitboard.hpp"
+
 #include "chess/board.hpp"
 #include "chess/types.hpp"
 

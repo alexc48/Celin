@@ -2,12 +2,10 @@
 #include <random>
 #include <string>
 
-#include "chess/types.hpp"
 #include "chess/display.hpp"
 #include "chess/board.hpp"
 #include "chess/movegen.hpp"
 #include "chess/move.hpp"
-#include "chess/input.hpp"
 
 int main() {
 

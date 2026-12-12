@@ -1,4 +1,3 @@
-
 #include "chess/bitboard.hpp"
 
 #include <iostream>
