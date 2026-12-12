@@ -43,9 +43,9 @@ void printBoardState(const BoardState& board) {
   (board.sideToMove == WHITE) ? std::cout << "White To Move\n" : std::cout << "Black To Move\n";
 
   if (board.blackCanCastleKingside) std::cout << "Black Can Castle King Side\n";
-  if (board.blackCanCastleQueenside) std::cout << "Black Can Castle queen Side\n";
+  if (board.blackCanCastleQueenside) std::cout << "Black Can Castle Queen Side\n";
   if (board.whiteCanCastleKingside) std::cout << "White Can Castle King Side\n";
-  if (board.whiteCanCastleQueenside) std::cout << "White Can Castle queen Side\n";
+  if (board.whiteCanCastleQueenside) std::cout << "White Can Castle Queen Side\n";
 
   if (board.enpassantSquare != NO_SQUARE) std::cout << "enpassant square: " << squareToString(board.enpassantSquare) << '\n';
   std::cout << "Half Moves: " << board.halfMoveCount << '\n';
