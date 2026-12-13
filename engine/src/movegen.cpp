@@ -1,5 +1,5 @@
 #include <bit>
-#include <initializer_list>
+#include <cstdlib>
 
 #include "chess/movegen.hpp"
 
@@ -8,12 +8,25 @@
 #include "chess/move.hpp"
 #include "chess/types.hpp"
 
+static u8 firstBlocker(u8 from, int offset, Bitboard occ) {
+  int prev = from;
+
+  while (true) {
+    int targ = prev + offset;
+    if (targ < 0 || targ >= 64) break;
+    if (std::abs(int(file_of(static_cast<u8>(prev))) - int(file_of(static_cast<u8>(targ)))) > 1) break;
+    if (index2bitboard(static_cast<u8>(targ)) & occ) return targ;
+    prev = targ;
+  }
+  return NO_SQUARE;
+}
+
 bool isSquareAttacked(u8 sq, Color by, const BoardState& board) {
+
+  Bitboard occ = occupancy(board, by) | occupancy(board, opposite(by));
+
   const int rank = rank_of(sq);
   const int file = file_of(sq);
-
-  const Bitboard own_occ = occupancy(board, opposite(by));
-  const Bitboard enemy_occ = occupancy(board, by);
 
   //pawns
   if (by == WHITE) {
@@ -34,6 +47,42 @@ bool isSquareAttacked(u8 sq, Color by, const BoardState& board) {
       if (file != 7) {
         if (board.pieces[BLACK][PAWN] & index2bitboard(sq + 9)) return true;  
       }
+    }
+  }
+
+  //knights
+  constexpr int KNIGHT_ATTACKS[8][2] = {
+    {2,1}, {1,2}, {-1,2}, {-2,1}, 
+    {-2,-1}, {-1, -2}, {1, -2}, {2, -1}
+  };
+
+  for (int i = 0; i < 8; ++i) {
+    u8 targ_square = sq + static_cast<u8>((KNIGHT_ATTACKS[i][0]*8) + KNIGHT_ATTACKS[i][1]);
+    u8 targ_file = file_of(targ_square);
+    if (targ_square < 64 && std::abs(int(targ_file) - int(file)) <= 2){
+      if (index2bitboard(targ_square) & board.pieces[by][KNIGHT]) return true;
+    }
+  }
+
+  //king
+  constexpr int KING_OFFSETS[8] = {-9, -8, -7, 1, -1, 9, 8, 7 };
+  for (int off : KING_OFFSETS) {
+    int targ_square = sq + off;
+    if (targ_square < 0 || targ_square >= 64) continue;
+    if (std::abs(int(file) - int(file_of(static_cast<u8>(targ_square)))) > 1) continue;
+    if (index2bitboard(targ_square) & board.pieces[by][KING]) return true;
+  }
+
+
+  //bishops
+
+  constexpr int BISHOP_DIRECTIONS[4] = {-9, 7, 9, -7}; // BL, TL, TR, BR
+
+  for (auto dir : BISHOP_DIRECTIONS) {
+    u8 blocker = firstBlocker(sq, dir, occ);
+    if (blocker != NO_SQUARE) {
+      PieceInfo info = getPieceType(board, index2bitboard(blocker));
+      if (info.type == BISHOP && info.color == by) return true;
     }
   }
 
