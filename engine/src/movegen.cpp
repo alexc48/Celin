@@ -1,4 +1,5 @@
 #include <bit>
+#include <initializer_list>
 
 #include "chess/movegen.hpp"
 
@@ -7,9 +8,36 @@
 #include "chess/move.hpp"
 #include "chess/types.hpp"
 
-// TODO isSquareAttacked()
-bool isSquareAttacked(u8 sq) {
-  return 1;
+bool isSquareAttacked(u8 sq, Color by, const BoardState& board) {
+  const int rank = rank_of(sq);
+  const int file = file_of(sq);
+
+  const Bitboard own_occ = occupancy(board, opposite(by));
+  const Bitboard enemy_occ = occupancy(board, by);
+
+  //pawns
+  if (by == WHITE) {
+    if (rank != 0) { 
+      if (file != 0) { 
+        if (board.pieces[WHITE][PAWN] & index2bitboard(sq - 9)) return true;
+      } 
+      if (file != 7) { 
+        if (board.pieces[WHITE][PAWN] & index2bitboard(sq - 7)) return true;  
+      }
+    } 
+  }
+  else { 
+    if (rank != 7) {
+      if (file != 0) {
+        if (board.pieces[BLACK][PAWN] & index2bitboard(sq + 7)) return true;
+      } 
+      if (file != 7) {
+        if (board.pieces[BLACK][PAWN] & index2bitboard(sq + 9)) return true;  
+      }
+    }
+  }
+
+  return false;
 }
 
 // Each generator handles one piece type for either color.
