@@ -199,6 +199,8 @@ static void generateKingMoves(const BoardState& board, Color color, MoveList& mo
 
   //normal moves
   Bitboard own_occ = occupancy(board, color);
+  Bitboard occ = own_occ | occupancy(board, opposite(color));
+
   Bitboard king = board.pieces[color][KING];
 
   if (!king) return;
@@ -214,7 +216,33 @@ static void generateKingMoves(const BoardState& board, Color color, MoveList& mo
     moves.addMove(curr_square, static_cast<u8>(targ_square)); 
   }
 
-  // TODO: castling 
+  if (color == WHITE) {
+    if (board.whiteCanCastleKingside) { // f1, g1 must be empty
+      if (!(index2bitboard(F1) & occ) && !(index2bitboard(G1) & occ)) { // e1,f1,g1 must not be attacked
+        if (!isSquareAttacked(E1, BLACK, board) && !isSquareAttacked(F1, BLACK, board) && !isSquareAttacked(G1, BLACK, board)) 
+          moves.addMove(E1, G1, NONE, CASTLE);
+      }
+    }
+    if (board.whiteCanCastleQueenside) { // b1, c1, d1 must be empty
+      if (!(index2bitboard(B1) & occ) && !(index2bitboard(C1) & occ) && !(index2bitboard(D1) & occ))  { // e1, d1, c1 must not be attacked
+        if (!isSquareAttacked(E1, BLACK, board) && !isSquareAttacked(D1, BLACK, board) && !isSquareAttacked(C1, BLACK, board)) 
+          moves.addMove(E1, C1, NONE, CASTLE);
+      }
+    }
+  } else { // BLACK
+      if (board.blackCanCastleKingside) { // f8, g8 must be empty
+        if (!(index2bitboard(F8) & occ) && !(index2bitboard(G8) & occ)) { // e8,f8,g8 must not be attacked
+          if (!isSquareAttacked(E8, WHITE, board) && !isSquareAttacked(F8, WHITE, board) && !isSquareAttacked(G8, WHITE, board)) 
+            moves.addMove(E8, G8, NONE, CASTLE);       
+        }
+      }
+      if (board.blackCanCastleQueenside) { // b8, c8, d8 must be empty
+        if (!(index2bitboard(B8) & occ) && !(index2bitboard(C8) & occ) && !(index2bitboard(D8) & occ))  { // e8, d8, c8 must not be attacked
+          if (!isSquareAttacked(E8, WHITE, board) && !isSquareAttacked(D8, WHITE, board) && !isSquareAttacked(C8, WHITE, board)) 
+            moves.addMove(E8, C8, NONE, CASTLE);
+        }
+      }
+  }
 }
 
 // ---- Sliders ----
