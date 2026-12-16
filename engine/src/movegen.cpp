@@ -15,7 +15,7 @@ static u8 firstBlocker(u8 from, int offset, Bitboard occ) {
     int targ = prev + offset;
     if (targ < 0 || targ >= 64) break;
     if (std::abs(int(file_of(static_cast<u8>(prev))) - int(file_of(static_cast<u8>(targ)))) > 1) break;
-    if (index2bitboard(static_cast<u8>(targ)) & occ) return targ;
+    if (index2bitboard(static_cast<u8>(targ)) & occ) return static_cast<u8>(targ);
     prev = targ;
   }
   return NO_SQUARE;
@@ -70,7 +70,7 @@ bool isSquareAttacked(u8 sq, Color by, const BoardState& board) {
     int targ_square = sq + off;
     if (targ_square < 0 || targ_square >= 64) continue;
     if (std::abs(int(file) - int(file_of(static_cast<u8>(targ_square)))) > 1) continue;
-    if (index2bitboard(targ_square) & board.pieces[by][KING]) return true;
+    if (index2bitboard(static_cast<u8>(targ_square)) & board.pieces[by][KING]) return true;
   }
 
 
@@ -83,6 +83,26 @@ bool isSquareAttacked(u8 sq, Color by, const BoardState& board) {
     if (blocker != NO_SQUARE) {
       PieceInfo info = getPieceType(board, index2bitboard(blocker));
       if (info.type == BISHOP && info.color == by) return true;
+    }
+  }
+
+  //rook
+
+  constexpr int ROOK_DIRECTIONS[4] = {-1, 1,8,-8}; // L,R,U,D
+  for (auto dir : ROOK_DIRECTIONS) {
+    u8 blocker = firstBlocker(sq,dir,occ);
+    if (blocker != NO_SQUARE) {
+      PieceInfo info = getPieceType(board, index2bitboard(blocker));
+      if (info.type == ROOK && info.color == by) return true;
+    }
+  }
+
+  constexpr int QUEEN_DIRECTIONS[8] = {-1, 1, 8, -8, -9, 7, 9, -7}; // L,R,U,D,BL,TL,TR,BR
+  for (auto dir : QUEEN_DIRECTIONS) {
+    u8 blocker = firstBlocker(sq, dir, occ);
+    if (blocker != NO_SQUARE) {
+      PieceInfo info = getPieceType(board, index2bitboard(blocker));
+      if (info.type == QUEEN && info.color == by) return true;
     }
   }
 
@@ -189,12 +209,12 @@ static void generateKingMoves(const BoardState& board, Color color, MoveList& mo
     if (targ_square < 0 || targ_square >= 64) continue;
     if (std::abs(int(file_of(curr_square)) - int(file_of(static_cast<u8>(targ_square)))) > 1) continue;
     if (own_occ & index2bitboard(static_cast<u8>(targ_square))) continue;
+    if (isSquareAttacked(static_cast<u8>(targ_square), opposite(color), board)) continue;
 
-    // TODO: needs isSquareAttacked
     moves.addMove(curr_square, static_cast<u8>(targ_square)); 
   }
 
-  // TODO: castling (needs isSquareAttacked, leave until later)
+  // TODO: castling 
 }
 
 // ---- Sliders ----
