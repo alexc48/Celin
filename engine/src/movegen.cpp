@@ -112,6 +112,16 @@ bool isSquareAttacked(u8 sq, Color by, const BoardState& board) {
 // Each generator handles one piece type for either color.
 // ---- Pawns ----
 
+static void addPawnMove(u8 from, u8 to, MoveList& moves) {
+  if (rank_of(to) == 0 || rank_of(to) == 7) {
+    moves.addMove(from, to, QUEEN);
+    moves.addMove(from, to, ROOK);
+    moves.addMove(from, to, BISHOP);
+    moves.addMove(from, to, KNIGHT);
+  }
+  else moves.addMove(from, to);
+}
+
 static void generatePawnMoves(const BoardState& board, Color color, MoveList& moves) {
 
   Bitboard own_occ = occupancy(board, color);
@@ -134,7 +144,7 @@ static void generatePawnMoves(const BoardState& board, Color color, MoveList& mo
     // single push
     u8 forward_square = static_cast<u8>((curr_square + single_push));
     if (forward_square < 64 && !(occ & index2bitboard(forward_square))) {
-      moves.addMove(curr_square, forward_square);
+      addPawnMove(curr_square, forward_square, moves);
 
       // double push
       if (rank_of(curr_square) == start_rank) {
@@ -149,20 +159,17 @@ static void generatePawnMoves(const BoardState& board, Color color, MoveList& mo
     if (curr_file != 0) {
       u8 left_capture_square = static_cast<u8>(forward_square-1);
       if ((index2bitboard(left_capture_square) & enemy_occ))
-        moves.addMove(curr_square, left_capture_square);
+        addPawnMove(curr_square, left_capture_square, moves);
       else if (left_capture_square == board.enpassantSquare) 
         moves.addMove(curr_square, left_capture_square, NONE, EN_PASSANT);
     }
     if (curr_file != 7) {
       u8 right_capture_square = static_cast<u8>(forward_square+1);
       if ((index2bitboard(right_capture_square) & enemy_occ))
-        moves.addMove(curr_square, right_capture_square);
+        addPawnMove(curr_square, right_capture_square, moves);
       else if (right_capture_square == board.enpassantSquare)
         moves.addMove(curr_square, right_capture_square, NONE, EN_PASSANT);
     }
-
-    // TODO: promotions (by push and by capture)
-
   }
 }
 
