@@ -107,8 +107,8 @@ void move(BoardState& board, Move move) {
   }
 
   else if (move.move_type == EN_PASSANT) {
-    u8 victim = (board.sideToMove == WHITE) ? (move.targ_square-8) : (move.targ_square+8);
-    board.pieces[opposite(board.sideToMove)][PAWN] &= ~index2bitboard(victim); 
+    u8 victim_sq = (board.sideToMove == WHITE) ? (move.targ_square-8) : (move.targ_square+8);
+    board.pieces[opposite(board.sideToMove)][PAWN] &= ~index2bitboard(victim_sq); 
   }
 
   else if (move.move_type == CASTLE) {
