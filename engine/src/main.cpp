@@ -1,5 +1,4 @@
 #include <iostream>
-#include <random>
 #include <string>
 
 #include "chess/display.hpp"
@@ -8,9 +7,6 @@
 #include "chess/move.hpp"
 
 int main() {
-
-  std::random_device rd;
-  std::mt19937 gen(rd());
 
   initDisplay();
 
@@ -29,7 +25,4 @@ int main() {
   printMoveList(moves);
 
   if (moves.count == 0) return 0;
-
-  std::uniform_int_distribution<std::size_t> dist(0, moves.count - 1);
-  printRandomMove(moves.moves[dist(gen)]);
 }
