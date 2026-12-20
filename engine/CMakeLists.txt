@@ -18,7 +18,8 @@ add_executable(perft
     src/perft.cpp
     src/movegen.cpp
     src/board.cpp
-    src/bitboard.cpp)
+    src/bitboard.cpp
+    src/input.cpp)
 
 target_include_directories(main PRIVATE include)
 target_include_directories(perft PRIVATE include)
