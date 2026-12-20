@@ -3,6 +3,7 @@
 #include <string>
 
 #include "chess/types.hpp"
+#include "chess/move.hpp"
 
 struct BoardState {
   Bitboard pieces[2][6] = {};
@@ -19,6 +20,6 @@ struct BoardState {
 };
 
 PieceInfo getPieceType(const BoardState& board, Bitboard bit);
-void move(BoardState& board, Bitboard curr_square, Bitboard targ_square);
+void move(BoardState& board, Move move);
 
 Bitboard occupancy(const BoardState& board, Color color);
