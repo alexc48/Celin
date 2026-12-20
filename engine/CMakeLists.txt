@@ -14,9 +14,18 @@ add_executable(main
     src/board.cpp 
     src/movegen.cpp)
 
+add_executable(perft
+    src/perft.cpp
+    src/movegen.cpp
+    src/board.cpp
+    src/bitboard.cpp)
+
 target_include_directories(main PRIVATE include)
+target_include_directories(perft PRIVATE include)
 if(MSVC)
     target_compile_options(main PRIVATE /W4 /permissive- /utf-8)
+    target_compile_options(perft PRIVATE /W4 /permissive- /utf-8)
 else()
     target_compile_options(main PRIVATE -Wall -Wextra -Wshadow -Wconversion)
+    target_compile_options(perft PRIVATE -Wall -Wextra -Wshadow -Wconversion)
 endif()
