@@ -1,5 +1,4 @@
 #include <bit>
-#include <vector>
 
 #include "chess/board.hpp"
 
