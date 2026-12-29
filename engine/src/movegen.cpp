@@ -109,6 +109,10 @@ bool isSquareAttacked(u8 sq, Color by, const BoardState& board) {
   return false;
 }
 
+bool isKingInCheck(const BoardState& board, Color color) {
+  return (isSquareAttacked(static_cast<u8>(std::countr_zero(board.pieces[color][KING])), opposite(color), board));
+}
+
 // Each generator handles one piece type for either color.
 // ---- Pawns ----
 

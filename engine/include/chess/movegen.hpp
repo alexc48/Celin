@@ -8,3 +8,5 @@
 void generateMoves(const BoardState& board, MoveList& moves);
 
 bool isSquareAttacked(u8 sq, Color by, const BoardState& board);
+
+bool isKingInCheck(const BoardState& board, Color color); 
