@@ -5,6 +5,7 @@
 #include "chess/board.hpp"
 #include "chess/movegen.hpp"
 #include "chess/move.hpp"
+#include "chess/eval.hpp"
 
 int main() {
 
@@ -23,6 +24,8 @@ int main() {
 
   std::cout << "Available moves: " << moves.count << "\n";
   printMoveList(moves);
+
+  std::cout << "State Eval: " << evaluate(board) << '\n';
 
   if (moves.count == 0) return 0;
 }

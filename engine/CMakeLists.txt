@@ -12,14 +12,16 @@ add_executable(main
     src/bitboard.cpp 
     src/input.cpp 
     src/board.cpp 
-    src/movegen.cpp)
+    src/movegen.cpp
+    src/eval.cpp)
 
 add_executable(perft
     src/perft.cpp
     src/movegen.cpp
     src/board.cpp
     src/bitboard.cpp
-    src/input.cpp)
+    src/input.cpp
+    src/eval.cpp)
 
 target_include_directories(main PRIVATE include)
 target_include_directories(perft PRIVATE include)
