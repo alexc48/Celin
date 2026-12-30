@@ -18,12 +18,11 @@ int main() {
 
   BoardState board(fen);
   
-  printBoard(board);
-
   MoveList moves;
-  generateMoves(board, moves);
+  generateLegalMoves(board, moves);
 
-  /* DEBUGGING
+  /*
+  printBoard(board);
   printBoardState(board);
   std::cout << "Available moves: " << moves.count << "\n";
   printMoveList(moves);

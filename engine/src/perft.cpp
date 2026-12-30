@@ -12,14 +12,12 @@ u64 perft(const BoardState& board, int depth) {
     if (depth <= 0) return 1ULL;
 
     MoveList moves;
-    generateMoves(board, moves);
+    generateLegalMoves(board, moves);
 
     u64 nodes = 0;
     for (std::size_t i = 0; i < moves.count; ++i) {
         BoardState copy = board;    // leave the original untouched
         move(copy, moves.moves[i]); // play the move on the copy
-
-        if (isKingInCheck(copy, board.sideToMove)) continue; // stop if move checks our king
 
         nodes += perft(copy, depth-1);
     }
@@ -31,13 +29,12 @@ u64 perft(const BoardState& board, int depth) {
 void perftDivide(const BoardState& board, int depth) {
     u64 total_nodes = 0;
     MoveList moves;
-    generateMoves(board, moves);
+    generateLegalMoves(board, moves);
 
     for (std::size_t i = 0; i < moves.count; ++i) {
         BoardState copy = board;
         move(copy, moves.moves[i]);
         const Move& mv = moves.moves[i];
-        if (isKingInCheck(copy, board.sideToMove)) continue; // stop if move checks our king
         std::cout << squareToString(mv.curr_square) << squareToString(mv.targ_square);
 
         constexpr std::string_view PIECE_CHARS = "pnbrqk";

@@ -350,3 +350,16 @@ void generateMoves(const BoardState& board, MoveList& moves) {
   generateQueenMoves(board, color, moves);
   generateKingMoves(board, color, moves);
 }
+
+void generateLegalMoves(const BoardState& board, MoveList& legal) {
+    MoveList pseudo;
+    generateMoves(board, pseudo);
+
+    legal.count = 0;
+    for (std::size_t i = 0; i < pseudo.count; ++i) {
+        BoardState copy = board;
+        move(copy, pseudo.moves[i]);
+        if (!isKingInCheck(copy, board.sideToMove))   // the side that just moved
+            legal.moves[legal.count++] = pseudo.moves[i];
+    }
+}

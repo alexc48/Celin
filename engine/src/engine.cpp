@@ -12,7 +12,7 @@ int negaMax(const BoardState& board, int depth) {
     if (depth <= 0) return evaluate(board);
     int max = INT_MIN;
     MoveList moves;
-    generateMoves(board, moves);
+    generateLegalMoves(board, moves);
 
     if (moves.count == 0) {
         if (!isKingInCheck(board, board.sideToMove)) return 0;
@@ -32,7 +32,7 @@ std::optional<Move> rootNegaMax(const BoardState& board, int depth) {
     int max = INT_MIN;
 
     MoveList moves;
-    generateMoves(board, moves);
+    generateLegalMoves(board, moves);
 
     Move bestMove;
 
