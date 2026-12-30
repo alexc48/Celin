@@ -13,24 +13,27 @@ int main() {
 
   initDisplay();
 
-  std::string fen;
-  std::getline(std::cin, fen);
+  while (true) {
+    std::string fen;
+    std::cout << "FEN: ";
+    std::getline(std::cin, fen);
 
-  BoardState board(fen);
-  
-  MoveList moves;
-  generateLegalMoves(board, moves);
+    BoardState board(fen);
+    
+    MoveList moves;
+    generateLegalMoves(board, moves);
 
-  /*
-  printBoard(board);
-  printBoardState(board);
-  std::cout << "Available moves: " << moves.count << "\n";
-  printMoveList(moves);
-  std::cout << "State Eval: " << evaluate(board) << '\n';
-  */
+    /*
+    printBoard(board);
+    printBoardState(board);
+    std::cout << "Available moves: " << moves.count << "\n";
+    printMoveList(moves);
+    std::cout << "State Eval: " << evaluate(board) << '\n';
+    */
 
-  auto BestMove = rootNegaMax(board, 5);
-  if (BestMove) {
-    std::cout << "Best Move: " << squareToString(BestMove->curr_square) << squareToString(BestMove->targ_square) << '\n';
+    auto BestMove = rootNegaMax(board, 5);
+    if (BestMove) {
+      std::cout << "Best Move: " << squareToString(BestMove->curr_square) << squareToString(BestMove->targ_square) << '\n';
+    }
   }
 }
