@@ -6,6 +6,8 @@
 #include "chess/movegen.hpp"
 #include "chess/move.hpp"
 #include "chess/eval.hpp"
+#include "chess/engine.hpp"
+#include "chess/input.hpp"
 
 int main() {
 
@@ -17,15 +19,19 @@ int main() {
   BoardState board(fen);
   
   printBoard(board);
-  printBoardState(board);
 
   MoveList moves;
   generateMoves(board, moves);
 
+  /* DEBUGGING
+  printBoardState(board);
   std::cout << "Available moves: " << moves.count << "\n";
   printMoveList(moves);
-
   std::cout << "State Eval: " << evaluate(board) << '\n';
+  */
 
-  if (moves.count == 0) return 0;
+  auto BestMove = rootNegaMax(board, 5);
+  if (BestMove) {
+    std::cout << "Best Move: " << squareToString(BestMove->curr_square) << squareToString(BestMove->targ_square) << '\n';
+  }
 }

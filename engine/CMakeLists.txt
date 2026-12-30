@@ -13,7 +13,8 @@ add_executable(main
     src/input.cpp 
     src/board.cpp 
     src/movegen.cpp
-    src/eval.cpp)
+    src/eval.cpp
+    src/engine.cpp)
 
 add_executable(perft
     src/perft.cpp
