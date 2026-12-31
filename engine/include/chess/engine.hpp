@@ -7,3 +7,7 @@
 int negaMax(const BoardState& board, int depth);
 
 std::optional<Move> rootNegaMax(const BoardState& board, int depth);
+
+int alphaBeta(const BoardState& board, int depth, int alpha, int beta);
+
+std::optional<Move> rootAlphaBeta(const BoardState& board, int depth);

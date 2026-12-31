@@ -13,6 +13,11 @@ int main() {
 
   initDisplay();
 
+  int depth;
+  std::cout << "Engine Depth: ";
+  std::cin >> depth;
+  std::cin.ignore();
+
   while (true) {
     std::string fen;
     std::cout << "FEN: ";
@@ -31,9 +36,9 @@ int main() {
     std::cout << "State Eval: " << evaluate(board) << '\n';
     */
 
-    auto BestMove = rootNegaMax(board, 5);
+    auto BestMove = rootAlphaBeta(board, depth);
     if (BestMove) {
-      std::cout << "Best Move: " << squareToString(BestMove->curr_square) << squareToString(BestMove->targ_square) << '\n';
+      std::cout << "Engines Move: " << squareToString(BestMove->curr_square) << squareToString(BestMove->targ_square) << '\n';
     }
   }
 }
