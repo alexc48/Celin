@@ -1,8 +1,7 @@
 #include <bit>
 
 #include "chess/board.hpp"
-
-constexpr int pieceVal[6] = {100, 320, 330, 500, 900, 0};
+#include "chess/eval.hpp"
 
 int evaluate(const BoardState& board) {
     int eval = 0;

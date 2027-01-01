@@ -38,14 +38,16 @@ int main() {
     printMoveList(moves);
     std::cout << "State Eval: " << evaluate(board) << '\n';
     */
-    auto BestMove = rootAlphaBeta(board, depth);
+    int ABcalls = 0;
+    auto BestMove = rootAlphaBeta(board, depth, ABcalls);
 
     auto end = std::chrono::steady_clock::now();
 
     auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
 
     if (BestMove) {
-      std::cout << "Engines Move: " << squareToString(BestMove->curr_square) << squareToString(BestMove->targ_square) << "\nfound in: " << duration.count() << " ms\n";
+      std::cout << "Engines Move: " << squareToString(BestMove->curr_square) << squareToString(BestMove->targ_square) << "\nfound in: " << duration.count() << " ms\n"
+                << "Searched " << ABcalls << " nodes\n";
     }
   }
 }

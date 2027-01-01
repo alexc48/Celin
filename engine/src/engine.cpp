@@ -1,12 +1,53 @@
 #include <optional>
+#include <algorithm>
 
 #include "chess/board.hpp"
 #include "chess/move.hpp"
 #include "chess/movegen.hpp"
 #include "chess/eval.hpp"
+#include "chess/types.hpp"
+#include "chess/eval.hpp"
+#include "chess/bitboard.hpp"
 
 constexpr int MATE = 100000;
 constexpr int INF = 1000000;
+
+struct ScoredMove {
+    Move move;
+    int score;
+};
+
+void orderMoves(const BoardState& board, MoveList& moves) {
+    ScoredMove scoredMoves[MoveList::MAX_MOVES];
+
+    for (std::size_t i = 0; i < moves.count; ++i) {
+
+        PieceInfo attacker = getPieceType(board, index2bitboard(moves.moves[i].curr_square));
+        PieceInfo victim = getPieceType(board, index2bitboard(moves.moves[i].targ_square));
+
+        int attackerVal = (attacker.type==KING) ? 1000 : pieceVal[attacker.type];
+        int victimVal = (victim.type == NONE) ? 0 : pieceVal[victim.type];
+        int promotionVal = (moves.moves[i].promotion_piece == NONE) ? 0 : pieceVal[moves.moves[i].promotion_piece];
+
+        if (victim.type != NONE) {
+            int diff = victimVal*10 - attackerVal;
+            diff += promotionVal*10;
+            scoredMoves[i] = {moves.moves[i], diff};
+        }
+        else if (moves.moves[i].promotion_piece != NONE) {
+            int diff = promotionVal*10;
+            scoredMoves[i] = {moves.moves[i], diff};
+        }
+        else {
+            scoredMoves[i] = {moves.moves[i], -INF};
+        }
+    }
+
+    std::sort(scoredMoves, scoredMoves+moves.count, [](const auto& l, const auto& r) {return l.score > r.score;});
+    for (std::size_t i = 0; i < moves.count; ++i) {
+        moves.moves[i] = std::move(scoredMoves[i].move);
+    }
+}
 
 int negaMax(const BoardState& board, int depth) {
     if (depth <= 0) return evaluate(board);
@@ -50,7 +91,7 @@ std::optional<Move> rootNegaMax(const BoardState& board, int depth) {
     return bestMove;
 }
 
-int alphaBeta(const BoardState& board, int depth, int alpha, int beta) {
+int alphaBeta(const BoardState& board, int depth, int alpha, int beta, int& ABcalls) {
 
     if (depth <= 0) return evaluate(board);
 
@@ -62,10 +103,14 @@ int alphaBeta(const BoardState& board, int depth, int alpha, int beta) {
         if (!isKingInCheck(board, board.sideToMove)) return 0;
         else return -(MATE + depth);
     }
+
+    orderMoves(board, moves);
+
     for (std::size_t i = 0; i < moves.count; ++i) {
         BoardState copy = board;
         move(copy, moves.moves[i]);
-        int score = -alphaBeta(copy, depth-1, -beta, -alpha);
+        int score = -alphaBeta(copy, depth-1, -beta, -alpha, ABcalls);
+        ABcalls++;
         if (score > alpha) alpha = score; // raise the guarentee
         if ( score > max) {
             max = score; // track the best score
@@ -76,7 +121,7 @@ int alphaBeta(const BoardState& board, int depth, int alpha, int beta) {
     return max;
 }
 
-std::optional<Move> rootAlphaBeta(const BoardState& board, int depth) {
+std::optional<Move> rootAlphaBeta(const BoardState& board, int depth, int& ABcalls) {
 
     int max = -INF;
     int alpha = -INF;
@@ -85,14 +130,17 @@ std::optional<Move> rootAlphaBeta(const BoardState& board, int depth) {
     MoveList moves;
     generateLegalMoves(board,moves); 
 
-    Move bestMove;
-
     if (moves.count == 0) return std::nullopt;
+
+    orderMoves(board, moves);
+
+    Move bestMove;
 
     for (std::size_t i = 0; i < moves.count; ++i) {
         BoardState copy = board;
         move(copy, moves.moves[i]);
-        int score = -alphaBeta(copy, depth-1, -beta, -alpha);
+        int score = -alphaBeta(copy, depth-1, -beta, -alpha, ABcalls);
+        ABcalls++;
         if (score > alpha) alpha = score; // raise the guarentee
         if ( score > max) {
             max = score; // track the best score
