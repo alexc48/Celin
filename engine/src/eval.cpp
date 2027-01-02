@@ -19,7 +19,7 @@ int evaluate(const BoardState& board) {
                 int idx = (color == WHITE) ? square ^ 56 : square;
                 int bonus = pieceSquare[piece][idx];
                 
-                // TODO: king end game
+                // TODO: king middle and end game
                 if (piece == KING) bonus = 0;
 
                 eval += sign * (pieceVal[piece]+bonus);
