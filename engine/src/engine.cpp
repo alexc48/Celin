@@ -49,6 +49,36 @@ void orderMoves(const BoardState& board, MoveList& moves) {
     }
 }
 
+int quisce(const BoardState& board, int alpha, int beta) {
+    int static_eval = evaluate(board);
+
+    // Stand Pat
+    int best_value = static_eval;
+    if (best_value >= beta) return best_value;
+    if (best_value > alpha) alpha = best_value;
+
+    MoveList moves;
+    generateLegalMoves(board, moves);
+    orderMoves(board, moves);
+
+    // only check captures, promotions, and en passant
+    for (size_t i = 0; i < moves.count; ++i) {
+
+        PieceInfo victim = getPieceType(board, index2bitboard(moves.moves[i].targ_square));
+
+        if (victim.type != NONE || moves.moves[i].promotion_piece != NONE || moves.moves[i].move_type == EN_PASSANT) {
+            BoardState copy = board;
+            move(copy, moves.moves[i]);
+            int score = -quisce(copy, -beta, -alpha);
+
+            if (score >= beta) return score;
+            if (score > best_value) best_value = score;
+            if (score > alpha) alpha = score;
+        }
+    }
+    return best_value;
+}
+
 int negaMax(const BoardState& board, int depth) {
     if (depth <= 0) return evaluate(board);
     int max = -INF;
@@ -93,7 +123,7 @@ std::optional<Move> rootNegaMax(const BoardState& board, int depth) {
 
 int alphaBeta(const BoardState& board, int depth, int alpha, int beta, int& ABcalls) {
 
-    if (depth <= 0) return evaluate(board);
+    if (depth <= 0) return quisce(board, alpha, beta);
 
     int max = -INF;
     MoveList moves;
