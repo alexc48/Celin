@@ -18,6 +18,8 @@ struct ScoredMove {
 };
 
 void orderMoves(const BoardState& board, MoveList& moves) {
+
+    const int flip = (board.sideToMove == WHITE) ? 56 : 0;
     ScoredMove scoredMoves[MoveList::MAX_MOVES];
 
     for (std::size_t i = 0; i < moves.count; ++i) {
@@ -39,7 +41,8 @@ void orderMoves(const BoardState& board, MoveList& moves) {
             scoredMoves[i] = {moves.moves[i], diff};
         }
         else {
-            scoredMoves[i] = {moves.moves[i], -INF};
+            int diff = pieceSquare[attacker.type][moves.moves[i].targ_square ^ flip] - pieceSquare[attacker.type][moves.moves[i].curr_square ^ flip];
+            scoredMoves[i] = {moves.moves[i], diff};
         }
     }
 
@@ -49,7 +52,7 @@ void orderMoves(const BoardState& board, MoveList& moves) {
     }
 }
 
-int quisce(const BoardState& board, int alpha, int beta) {
+int quisce(const BoardState& board, int alpha, int beta, int& ABcalls) {
     int static_eval = evaluate(board);
 
     // Stand Pat
@@ -69,7 +72,8 @@ int quisce(const BoardState& board, int alpha, int beta) {
         if (victim.type != NONE || moves.moves[i].promotion_piece != NONE || moves.moves[i].move_type == EN_PASSANT) {
             BoardState copy = board;
             move(copy, moves.moves[i]);
-            int score = -quisce(copy, -beta, -alpha);
+            int score = -quisce(copy, -beta, -alpha, ABcalls);
+            ABcalls++;
 
             if (score >= beta) return score;
             if (score > best_value) best_value = score;
@@ -123,7 +127,7 @@ std::optional<Move> rootNegaMax(const BoardState& board, int depth) {
 
 int alphaBeta(const BoardState& board, int depth, int alpha, int beta, int& ABcalls) {
 
-    if (depth <= 0) return quisce(board, alpha, beta);
+    if (depth <= 0) return quisce(board, alpha, beta, ABcalls);
 
     int max = -INF;
     MoveList moves;

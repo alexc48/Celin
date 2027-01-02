@@ -12,4 +12,4 @@ int alphaBeta(const BoardState& board, int depth, int alpha, int beta, int& ABca
 
 std::optional<Move> rootAlphaBeta(const BoardState& board, int depth, int& ABcalls);
 
-int quisce(const BoardState& board, int alpha, int beta);
+int quisce(const BoardState& board, int alpha, int beta, int& ABcalls);
